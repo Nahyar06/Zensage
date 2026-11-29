@@ -1,6 +1,6 @@
-Create database DBzensage;
+CREATE DATABASE IF NOT EXISTS DBzensage;
 
-Use DBzensage;
+USE DBzensage;
 
 CREATE TABLE usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,7 +21,6 @@ CREATE TABLE test_beck_historial (
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-
 CREATE TABLE test_beck_respuestas (
     id_respuesta INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
@@ -30,7 +29,7 @@ CREATE TABLE test_beck_respuestas (
     dimension VARCHAR(50) NOT NULL,   
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
-)  ENGINE=InnoDB;
+) ENGINE=InnoDB;
 
 CREATE TABLE diario_emociones (
     id_diario INT AUTO_INCREMENT PRIMARY KEY,
@@ -38,9 +37,11 @@ CREATE TABLE diario_emociones (
     emocion_actual VARCHAR(50) NOT NULL, 
     nota_estudiante TEXT NULL,           
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    sentimiento VARCHAR(20) NULL COMMENT 'POS, NEG o NEU, calculado por el modelo de NLP',
+    nivel_alerta VARCHAR(20) NULL COMMENT 'Normal, Seguimiento o Prioritario',
+    fecha_analisis TIMESTAMP NULL COMMENT 'Cuándo se procesó la nota; NULL = pendiente de analizar',
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 ) ENGINE=InnoDB;
-
 
 CREATE TABLE modulos_bienestar (
     id_modulo INT AUTO_INCREMENT PRIMARY KEY,

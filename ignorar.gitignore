@@ -1,0 +1,24 @@
+# Caché y entornos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Archivos comprimidos y documentos de informe
+*.zip
+*.docx
+*.pdf
+*.xlsx
+
+# Archivos temporales y de sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.bak
+
+# Configuración sensible local (revisar antes de subir)
+config
