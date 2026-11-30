@@ -73,8 +73,8 @@ class BienestarControlador {
         $puntos = isset($_POST['puntos']) ? intval($_POST['puntos']) : 0;
         $nivel = $this->nivelValido(isset($_POST['nivel']) ? $_POST['nivel'] : 'Mínima');
 
-        $scriptPath = __DIR__ . "/../python-ml/analizar_diario.py";
-        $pythonExe = 'D:\python 12\python.exe';
+        $pythonBin = trim((string) shell_exec('command -v python3 2>/dev/null')) ?: 'D:\python 12\python.exe';
+        $scriptPath = realpath(__DIR__ . "/../python-ml/analizar_diario.py") ?: (__DIR__ . "/../python-ml/analizar_diario.py");
 
         $descriptorspec = [
             0 => ["pipe", "r"],
@@ -83,10 +83,10 @@ class BienestarControlador {
         ];
 
         $proceso = proc_open(
-            [$pythonExe, $scriptPath],
+            [$pythonBin, $scriptPath],
             $descriptorspec,
             $pipes,
-            null,
+            __DIR__ . "/../python-ml",
             null,
             ["bypass_shell" => true]
         );

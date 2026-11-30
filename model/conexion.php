@@ -1,25 +1,19 @@
 <?php
-class Conexion
-{
-    const servidor  = "localhost";
-    const usuariobd = "root";
-    const clave     = "";
-    const nombrebd  = "DBzensage";
+$host = getenv('MYSQLHOST') ?: (getenv('DB_HOST') ?: 'localhost');
+$port = getenv('MYSQLPORT') ?: (getenv('DB_PORT') ?: '3306');
+$db   = getenv('MYSQLDATABASE') ?: (getenv('DB_NAME') ?: 'DBzensage');
+$user = getenv('MYSQLUSER') ?: (getenv('DB_USER') ?: 'root');
+$pass = getenv('MYSQLPASSWORD') ?: (getenv('DB_PASS') ?: '');
 
-    public static function Conectar()
-    {
-        try {            
-            $conexion = new PDO("mysql:host=" . self::servidor . 
-            ";dbname=" . self::nombrebd . 
-            ";charset=utf8", self::usuariobd, self::clave);
-            $conexion->setAttribute(
-                PDO::ATTR_ERRMODE,
-                PDO::ERRMODE_EXCEPTION
-            );
-            return $conexion;
-        } catch (PDOException $e) {
-            die("Error crítico de conexión en ZenSage: " . $e->getMessage());
-        }
-    }
+$dsn = "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4";
+$opciones = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $opciones);
+} catch (PDOException $e) {
+    die("Error de conexión a la base de datos.");
 }
-

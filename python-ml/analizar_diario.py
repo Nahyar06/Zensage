@@ -23,10 +23,11 @@ import mysql.connector
 from modelo_bayesiano import predecir, cargar_modelo
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "",
-    "database": "DBzensage",
+    "host": os.getenv("MYSQLHOST", os.getenv("DB_HOST", "localhost")),
+    "port": int(os.getenv("MYSQLPORT", os.getenv("DB_PORT", "3306"))),
+    "user": os.getenv("MYSQLUSER", os.getenv("DB_USER", "root")),
+    "password": os.getenv("MYSQLPASSWORD", os.getenv("DB_PASS", "")),
+    "database": os.getenv("MYSQLDATABASE", os.getenv("DB_NAME", "DBzensage")),
     "charset": "utf8mb4",
 }
 
